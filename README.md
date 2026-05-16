@@ -26,13 +26,13 @@ The core algorithm drops the traditional, computationally heavy 512-order FIR re
 
 
 ### 3. Quantitative Verification & Acoustic Presets
-[cite_start]The system evaluates acoustic response using automated complex frequency analysis ($H_{\text{total}} = H_{\text{fir}} \times H_{\text{iir}}$) and phase unwrapping to deliver four distinct real-time profiles[cite: 75, 230]:
+The system evaluates acoustic response using automated complex frequency analysis ($H_{\text{total}} = H_{\text{fir}} \times H_{\text{iir}}$) and phase unwrapping to deliver four distinct real-time profiles:
 
-* [cite_start]**Mode Flat:** Features a linear $0\text{ dB}$ magnitude baseline up to $8\text{ kHz}$ before initiating a sharp low-pass rolloff, ensuring pure, uncolored signal reproduction ideal for reference monitoring[cite: 330, 332].
-* [cite_start]**Mode Rock:** Implements an extreme "V-shaped" or scooped profile, attenuating mid-range frequencies ($1\text{-}3\text{ kHz}$) while aggressively boosting low-end punch and high-end bite for powerful distortion dynamics[cite: 232, 233, 358].
-* [cite_start]**Mode Jazz:** Smooths out high-frequency transients with a gradual roll-off and a mild $+4\text{ dB}$ boost on the low-end to deliver a round, warm traditional jazz tone while eliminating harshness[cite: 234, 235, 384, 385].
-* [cite_start]**Mode Pop:** Amplifies low-to-mid frequencies by $+5\text{ dB}$ to thicken vocal and rhythmic performance, creating a modern, crisp, and prominent audio profile that stands out in the mix[cite: 236, 237, 410].
-* [cite_start]**Phase Integrity Note:** The FIR-driven tone stage guarantees a linear phase response across active working frequencies[cite: 241]. [cite_start]This eliminates time-smearing and preserves transient string attack vectors, outperforming conventional analog equivalent circuitry[cite: 242].
+* **Mode Flat:** Features a linear $0\text{ dB}$ magnitude baseline up to $8\text{ kHz}$ before initiating a sharp low-pass rolloff, ensuring pure, uncolored signal reproduction ideal for reference monitoring.
+* **Mode Rock:** Implements an extreme "V-shaped" or scooped profile, attenuating mid-range frequencies ($1\text{-}3\text{ kHz}$) while aggressively boosting low-end punch and high-end bite for powerful distortion dynamics.
+* **Mode Jazz:** Smooths out high-frequency transients with a gradual roll-off and a mild $+4\text{ dB}$ boost on the low-end to deliver a round, warm traditional jazz tone while eliminating harshness.
+* **Mode Pop:** Amplifies low-to-mid frequencies by $+5\text{ dB}$ to thicken vocal and rhythmic performance, creating a modern, crisp, and prominent audio profile that stands out in the mix.
+* **Phase Integrity Note:** The FIR-driven tone stage guarantees a linear phase response across active working frequencies. This eliminates time-smearing and preserves transient string attack vectors, outperforming conventional analog equivalent circuitry.
 
 *(Note: Please refer to the `/results` directory to view the generated Magnitude and Phase response verification plots for each mode.)*
 ```matlab

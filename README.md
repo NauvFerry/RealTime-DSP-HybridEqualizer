@@ -24,6 +24,17 @@ The core algorithm drops the traditional, computationally heavy 512-order FIR re
 * **Stage 2 (IIR Butterworth Bandwidth Restriction):** To eliminate high-frequency digital noise and pickup hiss, the signal is cascaded through a 4th-order Butterworth Low-Pass Filter with a strict cut-off frequency ($F_c$) of $8\text{ kHz}$. Coefficients ($b_{\text{iir}}$ and $a_{\text{iir}}$) are derived dynamically relative to the Nyquist frequency ($f_s/2$).
 * **System Safeguard (Hard Limiter):** To mitigate the risk of severe digital clipping and speaker damage caused by unpredictable instrument volume spikes, a defensive programming guard clamps the streaming matrix amplitudes strictly within the $[-0.99, 0.99]$ boundary.
 
+
+### 3. Quantitative Verification & Acoustic Presets
+[cite_start]The system evaluates acoustic response using automated complex frequency analysis ($H_{\text{total}} = H_{\text{fir}} \times H_{\text{iir}}$) and phase unwrapping to deliver four distinct real-time profiles[cite: 75, 230]:
+
+* [cite_start]**Mode Flat:** Features a linear $0\text{ dB}$ magnitude baseline up to $8\text{ kHz}$ before initiating a sharp low-pass rolloff, ensuring pure, uncolored signal reproduction ideal for reference monitoring[cite: 330, 332].
+* [cite_start]**Mode Rock:** Implements an extreme "V-shaped" or scooped profile, attenuating mid-range frequencies ($1\text{-}3\text{ kHz}$) while aggressively boosting low-end punch and high-end bite for powerful distortion dynamics[cite: 232, 233, 358].
+* [cite_start]**Mode Jazz:** Smooths out high-frequency transients with a gradual roll-off and a mild $+4\text{ dB}$ boost on the low-end to deliver a round, warm traditional jazz tone while eliminating harshness[cite: 234, 235, 384, 385].
+* [cite_start]**Mode Pop:** Amplifies low-to-mid frequencies by $+5\text{ dB}$ to thicken vocal and rhythmic performance, creating a modern, crisp, and prominent audio profile that stands out in the mix[cite: 236, 237, 410].
+* [cite_start]**Phase Integrity Note:** The FIR-driven tone stage guarantees a linear phase response across active working frequencies[cite: 241]. [cite_start]This eliminates time-smearing and preserves transient string attack vectors, outperforming conventional analog equivalent circuitry[cite: 242].
+
+*(Note: Please refer to the `/results` directory to view the generated Magnitude and Phase response verification plots for each mode.)*
 ```matlab
 % Hard Limiter Amplitude Guard
 audioOut(audioOut > 0.99) = 0.99;
